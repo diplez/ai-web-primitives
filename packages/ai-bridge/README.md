@@ -205,6 +205,13 @@ una ruta del modelo de datos y después envían la acción del agente.
 > A2UI todavía publica sus paquetes como `0.x`: este catálogo está probado con
 > `@a2ui/web_core@0.17.0` y `@a2ui/lit@0.17.0`.
 
+> **Aviso de seguridad (A2UI):** `@a2ui/web_core` 0.17 depende de `zod` 3, que tiene una
+> vulnerabilidad conocida ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)):
+> validar un mensaje con listas desmesuradas puede agotar la memoria de la pestaña. Solo afecta al
+> catálogo A2UI; el adaptador AG-UI no usa `zod`. Hasta que A2UI pase a `zod` 4, recibe mensajes A2UI
+> solo de tu propio agente y limita su tamaño (por ejemplo, rechaza respuestas de más de 1 MB). El
+> catálogo se actualizará cuando A2UI lo haga.
+
 ---
 
 ## Requisitos
