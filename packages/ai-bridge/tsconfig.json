@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vitest/globals"],
+    // Igual que en vitest.config.ts: los paquetes hermanos se leen desde su código fuente.
+    "paths": {
+      "@diplez/ai-agent-ui": ["../ai-agent-ui/src/index.ts"],
+      "@diplez/ai-web-primitives": ["../ai-web-primitives/src/index.ts"]
+    }
+  },
+  "include": ["src", "*.ts"]
+}

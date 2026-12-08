@@ -1,0 +1,77 @@
+{
+  "name": "@diplez/ai-bridge",
+  "version": "0.1.0",
+  "description": "Conecta cualquier agente compatible con AG-UI a los componentes de diplez: el texto, el razonamiento, las herramientas y el progreso del agente se muestran solos. Sin dependencias.",
+  "keywords": [
+    "ag-ui",
+    "agent",
+    "ai",
+    "llm",
+    "events",
+    "streaming",
+    "web-components",
+    "adapter",
+    "copilotkit",
+    "langgraph"
+  ],
+  "author": "diplez",
+  "license": "MIT",
+  "homepage": "https://github.com/diplez/ai-web-primitives/tree/main/packages/ai-bridge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diplez/ai-web-primitives.git",
+    "directory": "packages/ai-bridge"
+  },
+  "bugs": {
+    "url": "https://github.com/diplez/ai-web-primitives/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./ag-ui": {
+      "types": "./dist/ag-ui.d.ts",
+      "default": "./dist/ag-ui.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.core.json",
+    "lint": "eslint . && npm run lint:arch",
+    "lint:arch": "depcruise src",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:exports": "node scripts/check-exports.mjs",
+    "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:exports",
+    "prepublishOnly": "npm run validate",
+    "media": "node ../../scripts/record-media.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@testing-library/jest-dom": "^7.0.1",
+    "dependency-cruiser": "^18.7.2",
+    "jsdom": "^29.1.1",
+    "tsup": "^9.0.0",
+    "vitest": "^5.1.0",
+    "@diplez/ai-agent-ui": "^0.1.0",
+    "@diplez/ai-web-primitives": "^0.1.2"
+  }
+}

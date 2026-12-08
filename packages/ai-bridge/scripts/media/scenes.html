@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="author" content="diplez" />
+    <title>Escenas</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #0d1117;
+        color: #e6edf3;
+      }
+      #stage {
+        box-sizing: border-box;
+        padding: 24px;
+        background: #0d1117;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 14px;
+        align-items: start;
+      }
+      .main {
+        display: grid;
+        gap: 10px;
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: #9198a1;
+      }
+      .head b {
+        color: #e6edf3;
+      }
+      .tools {
+        display: grid;
+        gap: 8px;
+      }
+      dz-thinking-orb {
+        --dz-orb-size: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <script src="bundle.js"></script>
+  </body>
+</html>
