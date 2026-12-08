@@ -5,7 +5,8 @@
     // Igual que en vitest.config.ts: los paquetes hermanos se leen desde su código fuente.
     "paths": {
       "@diplez/ai-agent-ui": ["../ai-agent-ui/src/index.ts"],
-      "@diplez/ai-web-primitives": ["../ai-web-primitives/src/index.ts"]
+      "@diplez/ai-web-primitives": ["../ai-web-primitives/src/index.ts"],
+      "@diplez/ai-steer-ui": ["../ai-steer-ui/src/index.ts"]
     }
   },
   "include": ["src", "*.ts"]

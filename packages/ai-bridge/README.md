@@ -1,6 +1,15 @@
 # @diplez/ai-bridge
 
-**Conecta tu agente a los componentes de diplez en una línea.** Si tu agente habla
+**Conecta tu agente a los componentes de diplez.** Dos formas, según cómo hable tu agente:
+
+- **[AG-UI](#ag-ui-el-agente-envía-eventos)**: el agente envía eventos y el puente los lleva a los componentes. Sin dependencias.
+- **[A2UI](#a2ui-el-agente-arma-la-interfaz)**: el agente arma la interfaz y elige los componentes de diplez de un catálogo.
+
+---
+
+## AG-UI: el agente envía eventos
+
+Si tu agente habla
 [AG-UI](https://docs.ag-ui.com), el protocolo abierto de eventos entre agentes e interfaces (creado
 por CopilotKit y compatible con frameworks como LangGraph o Mastra), el puente lleva cada evento al
 componente que corresponde:
@@ -13,15 +22,13 @@ componente que corresponde:
 | Todo lo anterior, en orden           | `<dz-agent-timeline>`                           |
 | Está analizando, buscando, generando | `<dz-thinking-orb>` o `<dz-thinking-indicator>` |
 
-Sin dependencias: pesa unos 9 kB.
+Sin dependencias: el adaptador pesa unos 9 kB.
 
 <p align="center"><img src="https://raw.githubusercontent.com/diplez/ai-web-primitives/main/docs/media/bridge/ag-ui.gif" alt="Un agente AG-UI moviendo el orbe, los pasos, las herramientas, la respuesta y el historial a la vez" width="760"></p>
 
 > Versión temprana (`0.x`): la API puede cambiar antes de la `1.0.0`.
 
----
-
-## Instalar y usar
+### Instalar y usar
 
 **1. Instalar** el puente y los componentes que quieras mostrar:
 
@@ -61,9 +68,7 @@ await connection.consume(await fetch("/api/agent", { method: "POST", body }));
 Eso es todo: la respuesta se escribe sola, cada herramienta aparece con sus argumentos y su
 resultado, y el historial queda listo para revisar.
 
----
-
-## De dónde pueden venir los eventos
+### De dónde pueden venir los eventos
 
 `consume()` acepta lo que tengas a mano:
 
@@ -76,9 +81,7 @@ resultado, y el historial queda listo para revisar.
 
 También puedes pasar los eventos de a uno con `connection.handle(event)`.
 
----
-
-## Opciones
+### Opciones
 
 | Opción          | Para qué                                                               |
 | --------------- | ---------------------------------------------------------------------- |
@@ -132,10 +135,83 @@ en una lista de acciones.
 
 ---
 
+## A2UI: el agente arma la interfaz
+
+Con [A2UI](https://a2ui.org) (el protocolo de interfaces generativas de Google) el agente envía
+qué componentes mostrar y con qué datos, y tu app los dibuja. Este catálogo suma los componentes
+de diplez a los básicos de A2UI (texto, filas, columnas, botones…), así el agente puede usar:
+
+| Componente A2UI | Se dibuja con         | Para qué                                                  |
+| --------------- | --------------------- | --------------------------------------------------------- |
+| `IntentLens`    | `<dz-intent-lens>`    | Mostrar lo que entendió y dejar que el usuario lo corrija |
+| `Approval`      | `<dz-approval>`       | Pedir permiso antes de una acción riesgosa                |
+| `ToolCall`      | `<dz-tool-call>`      | Mostrar una herramienta con su entrada y su salida        |
+| `Reasoning`     | `<dz-reasoning>`      | Mostrar sus pasos                                         |
+| `AgentTimeline` | `<dz-agent-timeline>` | Mostrar todo lo que hizo y permitir reintentar            |
+| `Markdown`      | `<dz-markdown>`       | Respuestas con formato                                    |
+| `Citation`      | `<dz-citation>`       | Citar una fuente                                          |
+| `ThinkingOrb`   | `<dz-thinking-orb>`   | Mostrar qué está haciendo                                 |
+
+### Instalar y usar
+
+```bash
+npm install @diplez/ai-bridge @a2ui/web_core@0.17.0 @a2ui/lit@0.17.0   @diplez/ai-web-primitives @diplez/ai-agent-ui @diplez/ai-steer-ui
+```
+
+```js
+import "@a2ui/lit";
+import "@diplez/ai-web-primitives/define";
+import "@diplez/ai-agent-ui/define";
+import "@diplez/ai-steer-ui/define";
+import { MessageProcessor } from "@a2ui/web_core";
+import { diplezCatalog } from "@diplez/ai-bridge/a2ui";
+
+const processor = new MessageProcessor([diplezCatalog], (action) => sendToAgent(action));
+processor.onSurfaceCreated((surface) => {
+  const element = document.createElement("a2ui-surface");
+  element.surface = surface;
+  document.querySelector("#agent-ui").append(element);
+});
+
+// Los mensajes A2UI que envía tu agente:
+processor.processMessages(messages);
+```
+
+El agente usa el catálogo con `catalogId: DIPLEZ_CATALOG_ID`. Para explicarle qué puede usar,
+incluye en su prompt `DIPLEZ_CATALOG_INSTRUCTIONS` y el esquema `diplezCatalog.toJson()`.
+
+### Componentes que responden al agente
+
+`Approval`, `IntentLens` y `AgentTimeline` devuelven lo que eligió el usuario: lo escriben en
+una ruta del modelo de datos y después envían la acción del agente.
+
+```json
+{
+  "id": "confirm_send",
+  "component": "Approval",
+  "heading": "Send the email to 120 customers",
+  "tone": "warning",
+  "decision": { "@path": "/decision" },
+  "onDecide": { "event": { "name": "decided", "context": { "choice": { "@path": "/decision" } } } }
+}
+```
+
+| Componente      | Escribe en                                      | Y envía     |
+| --------------- | ----------------------------------------------- | ----------- |
+| `Approval`      | `decision`: `"approved"` o `"denied"`           | `onDecide`  |
+| `IntentLens`    | `confirmed`: `{ intent, changes, instruction }` | `onConfirm` |
+| `AgentTimeline` | `forkStep`: el índice del paso para reintentar  | `onFork`    |
+
+> A2UI todavía publica sus paquetes como `0.x`: este catálogo está probado con
+> `@a2ui/web_core@0.17.0` y `@a2ui/lit@0.17.0`.
+
+---
+
 ## Requisitos
 
 - Navegadores de 2024 en adelante (los mismos que los componentes).
-- Sin dependencias. Los componentes se instalan aparte: usa solo los que necesites.
+- AG-UI: sin dependencias. A2UI: `@a2ui/web_core` y `@a2ui/lit` 0.17.0, que instala tu app.
+- Los componentes de diplez se instalan aparte: usa solo los que necesites.
 
 Sigue [SemVer](https://semver.org/lang/es/). Arquitectura y cómo contribuir:
 [`CONTRIBUTING.md`](https://github.com/diplez/ai-web-primitives/blob/main/CONTRIBUTING.md).

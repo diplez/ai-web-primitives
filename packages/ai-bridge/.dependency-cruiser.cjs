@@ -62,7 +62,7 @@ module.exports = {
         orphan: true,
         pathNot: [
           "\\.test\\.ts$",
-          "^src/(index|define|ag-ui)\\.ts$",
+          "^src/(index|define|ag-ui|a2ui)\\.ts$",
           "^src/composition/[^/]+/define\\.ts$",
           "\\.d\\.ts$",
         ],

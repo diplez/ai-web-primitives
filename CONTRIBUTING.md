@@ -156,7 +156,7 @@ ai-web-primitives/                        # Raíz del monorepo
 ├── packages/
 │   ├── ai-web-primitives/                # @diplez/ai-web-primitives
 │   ├── ai-agent-ui/                      # @diplez/ai-agent-ui
-│   ├── ai-bridge/                        # @diplez/ai-bridge (adaptador AG-UI, sin componentes)
+│   ├── ai-bridge/                        # @diplez/ai-bridge (adaptador AG-UI y catálogo A2UI)
 │   └── ai-steer-ui/                      # @diplez/ai-steer-ui
 ├── scripts/
 │   ├── validate-commit-msg.mjs           # Hook commit-msg

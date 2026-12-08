@@ -11,6 +11,7 @@ export default defineConfig({
     alias: {
       "@diplez/ai-agent-ui": source("ai-agent-ui"),
       "@diplez/ai-web-primitives": source("ai-web-primitives"),
+      "@diplez/ai-steer-ui": source("ai-steer-ui"),
     },
   },
   test: {

@@ -1,7 +1,7 @@
 {
   "name": "@diplez/ai-bridge",
   "version": "0.1.0",
-  "description": "Conecta cualquier agente compatible con AG-UI a los componentes de diplez: el texto, el razonamiento, las herramientas y el progreso del agente se muestran solos. Sin dependencias.",
+  "description": "Conecta agentes de IA a los componentes de diplez: adaptador AG-UI (sin dependencias) y catálogo A2UI para que los agentes dibujen los componentes por su cuenta.",
   "keywords": [
     "ag-ui",
     "agent",
@@ -12,7 +12,10 @@
     "web-components",
     "adapter",
     "copilotkit",
-    "langgraph"
+    "langgraph",
+    "a2ui",
+    "generative-ui",
+    "catalog"
   ],
   "author": "diplez",
   "license": "MIT",
@@ -35,6 +38,10 @@
     "./ag-ui": {
       "types": "./dist/ag-ui.d.ts",
       "default": "./dist/ag-ui.js"
+    },
+    "./a2ui": {
+      "types": "./dist/a2ui.d.ts",
+      "default": "./dist/a2ui.js"
     },
     "./package.json": "./package.json"
   },
@@ -65,13 +72,33 @@
     "media": "node ../../scripts/record-media.mjs"
   },
   "devDependencies": {
+    "@a2ui/lit": "0.17.0",
+    "@a2ui/web_core": "0.17.0",
     "@arethetypeswrong/cli": "^0.18.5",
+    "@diplez/ai-agent-ui": "^0.1.0",
+    "@diplez/ai-steer-ui": "^0.2.0",
+    "@diplez/ai-web-primitives": "^0.1.2",
     "@testing-library/jest-dom": "^7.0.1",
     "dependency-cruiser": "^18.7.2",
     "jsdom": "^29.1.1",
     "tsup": "^9.0.0",
     "vitest": "^5.1.0",
-    "@diplez/ai-agent-ui": "^0.1.0",
-    "@diplez/ai-web-primitives": "^0.1.2"
+    "zod": "3.25.76"
+  },
+  "peerDependencies": {
+    "@a2ui/web_core": "0.17.0",
+    "lit": "^3.3.3",
+    "zod": "^3.25.76"
+  },
+  "peerDependenciesMeta": {
+    "@a2ui/web_core": {
+      "optional": true
+    },
+    "lit": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
   }
 }

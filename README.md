@@ -12,7 +12,7 @@ Angular, Svelte o HTML plano, y se adaptan a tu marca cambiando una variable de 
 | [`@diplez/ai-web-primitives`](packages/ai-web-primitives#readme) | [![npm](https://img.shields.io/npm/v/@diplez/ai-web-primitives)](https://www.npmjs.com/package/@diplez/ai-web-primitives) | Markdown en streaming, pasos de razonamiento, aprobaciones, citas y 12 orbes de pensamiento                                 |
 | [`@diplez/ai-agent-ui`](packages/ai-agent-ui#readme)             | [![npm](https://img.shields.io/npm/v/@diplez/ai-agent-ui)](https://www.npmjs.com/package/@diplez/ai-agent-ui)             | Llamadas a herramientas en vivo y una línea de tiempo del agente que se rebobina y se bifurca                               |
 | [`@diplez/ai-steer-ui`](packages/ai-steer-ui#readme)             | [![npm](https://img.shields.io/npm/v/@diplez/ai-steer-ui)](https://www.npmjs.com/package/@diplez/ai-steer-ui)             | Lente para corregir lo que entendió el agente antes de actuar y perillas que reescriben la respuesta palabra por palabra    |
-| [`@diplez/ai-bridge`](packages/ai-bridge#readme)                 | [![npm](https://img.shields.io/npm/v/@diplez/ai-bridge)](https://www.npmjs.com/package/@diplez/ai-bridge)                 | Conecta cualquier agente AG-UI a los componentes: respuesta, razonamiento, herramientas, historial y fase, sin código extra |
+| [`@diplez/ai-bridge`](packages/ai-bridge#readme)                 | [![npm](https://img.shields.io/npm/v/@diplez/ai-bridge)](https://www.npmjs.com/package/@diplez/ai-bridge)                 | Conecta agentes a los componentes: adaptador AG-UI (eventos, sin dependencias) y catálogo A2UI (el agente arma la interfaz) |
 
 Cada paquete se instala por separado y tiene su propia documentación de uso:
 
