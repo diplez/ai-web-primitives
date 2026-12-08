@@ -31,14 +31,14 @@ El repositorio es un monorepo con **npm workspaces**. Cada carpeta de `packages/
 npm independiente (nombre, versión, README y publicación propios) bajo el scope `@diplez`. Lo
 común vive en la raíz:
 
-| En la raíz                             | Compartido por todos los paquetes                                |
-| -------------------------------------- | ---------------------------------------------------------------- |
-| `package.json`                         | Workspaces y herramientas comunes (ESLint, Prettier, TypeScript) |
-| `tsconfig.base.json`                   | Opciones de TypeScript que cada paquete extiende                 |
-| `eslint.config.js`, `.prettierrc.json` | Lint y formato                                                   |
-| `scripts/validate-commit-msg.mjs`      | Hook de commits (los hooks de git son del repositorio)           |
-| `.github/workflows/ci.yml`             | CI de todos los paquetes                                         |
-| `docs/`                                | Roadmap e imágenes de los README (`docs/media/`)                 |
+| En la raíz                             | Compartido por todos los paquetes                                      |
+| -------------------------------------- | ---------------------------------------------------------------------- |
+| `package.json`                         | Workspaces y herramientas comunes (ESLint, Prettier, TypeScript)       |
+| `tsconfig.base.json`                   | Opciones de TypeScript que cada paquete extiende                       |
+| `eslint.config.js`, `.prettierrc.json` | Lint y formato                                                         |
+| `scripts/validate-commit-msg.mjs`      | Hook de commits (los hooks de git son del repositorio)                 |
+| `.github/workflows/ci.yml`             | CI de todos los paquetes                                               |
+| `docs/media/`                          | Imágenes de los README (el resto de `docs/` es local y no se versiona) |
 
 Las dependencias propias de cada paquete (build, tests, runtime) van en su `package.json`. Un
 paquete puede depender de otro del monorepo declarándolo en `dependencies` con su versión;
@@ -160,10 +160,7 @@ ai-web-primitives/                        # Raíz del monorepo
 ├── scripts/
 │   ├── validate-commit-msg.mjs           # Hook commit-msg
 │   └── record-media.mjs                  # Graba los GIFs de los README (npm run media)
-├── docs/
-│   ├── ideas-libreria-componentes-ia.md  # Roadmap de componentes
-│   ├── ideas-vanguardistas.md            # Ideas para los próximos paquetes
-│   └── media/                            # GIFs de los README (enlazados por URL de GitHub)
+├── docs/media/                           # GIFs de los README (enlazados por URL de GitHub)
 ├── .github/workflows/ci.yml              # CI: lo mismo que npm run validate
 ├── eslint.config.js / .prettierrc.json
 └── tsconfig.base.json

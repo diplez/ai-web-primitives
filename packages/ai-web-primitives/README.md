@@ -8,7 +8,7 @@ variable de color.
 <p align="center"><img src="https://raw.githubusercontent.com/diplez/ai-web-primitives/main/docs/media/orbs.gif" alt="Los 12 diseños de dz-thinking-orb pasando por las fases analyzing, searching, generating y done" width="600"></p>
 
 > Estado: desarrollo temprano (`0.x`). La API pública puede cambiar entre versiones menores hasta
-> la `1.0.0`. Roadmap: [`docs/ideas-libreria-componentes-ia.md`](https://github.com/diplez/ai-web-primitives/blob/main/docs/ideas-libreria-componentes-ia.md).
+> la `1.0.0`.
 
 | Componente                | Para qué sirve                                                                  |
 | ------------------------- | ------------------------------------------------------------------------------- |

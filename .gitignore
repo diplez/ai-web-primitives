@@ -6,3 +6,8 @@ coverage/
 .env.*
 .DS_Store
 custom-elements.json
+
+# Documentación interna (ideas, análisis, prototipos): solo local.
+# docs/media sí se versiona: los README cargan sus GIFs desde GitHub.
+docs/*
+!docs/media/
