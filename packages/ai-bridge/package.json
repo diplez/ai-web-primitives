@@ -1,6 +1,6 @@
 {
   "name": "@diplez/ai-bridge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Conecta agentes de IA a los componentes de diplez: adaptador AG-UI (sin dependencias) y catálogo A2UI para que los agentes dibujen los componentes por su cuenta.",
   "keywords": [
     "ag-ui",
